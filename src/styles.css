@@ -68,6 +68,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -76,9 +77,34 @@ body {
   color: var(--text-body);
   line-height: 1.6;
   font-size: 1.05rem;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.app-root {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
 }
 
 /* Hindi Language Typography */
@@ -314,6 +340,9 @@ section {
   top: 0;
   left: 0;
   right: 0;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: clip;
   z-index: 100;
   padding: 16px 0;
   background: transparent;
@@ -332,7 +361,7 @@ section {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
 }
 
 .navbar-brand {
@@ -340,6 +369,8 @@ section {
   align-items: center;
   gap: 12px;
   text-decoration: none;
+  min-width: 0;
+  flex: 0 1 auto;
 }
 
 .brand-logo {
@@ -372,6 +403,7 @@ section {
 .brand-text {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .brand-title {
@@ -434,6 +466,7 @@ section {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 
 .lang-toggle-btn {
@@ -486,14 +519,16 @@ section {
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.4s var(--ease-smooth), opacity 0.3s;
+  transition: max-height 0.4s var(--ease-smooth), opacity 0.3s, visibility 0.3s;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 
 .mobile-nav-drawer.open {
   max-height: 90vh;
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
   overflow-y: auto;
 }
@@ -609,11 +644,16 @@ section {
 
 .hero-layout {
   display: grid;
-  grid-template-columns: 1.15fr 0.95fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 540px);
   align-items: center;
-  gap: clamp(36px, 5vw, 64px);
+  gap: clamp(32px, 4.5vw, 56px);
   position: relative;
   z-index: 2;
+}
+
+.hero-content {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .hero-badge {
@@ -2177,7 +2217,7 @@ section {
 }
 
 /* ==========================================================================
-   5. COURSES SECTION (ALL 9 COURSES)
+   5. COURSES SECTION (ALL 11 COURSES + SEARCH)
    ========================================================================== */
 
 .courses-section {
@@ -2190,7 +2230,15 @@ section {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 24px;
-  margin-bottom: 48px;
+  margin-bottom: 40px;
+}
+
+.courses-controls-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  max-width: 100%;
 }
 
 .courses-tabs-bar {
@@ -2201,6 +2249,94 @@ section {
   border-radius: var(--radius-pill);
   gap: 6px;
   box-shadow: var(--shadow-sm);
+  max-width: 100%;
+}
+
+.course-search-box {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+}
+
+.course-search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.course-search-input {
+  width: 100%;
+  padding: 12px 42px 12px 44px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--light-border);
+  background: var(--light-surface);
+  color: var(--text-dark);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.course-search-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(49, 91, 255, 0.14);
+}
+
+.course-search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.course-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.course-search-clear {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  background: var(--light-bg);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.course-search-clear:hover {
+  background: var(--blue-subtle);
+  color: var(--primary);
+}
+
+.courses-empty-state {
+  text-align: center;
+  background: var(--light-surface);
+  border: 1.5px dashed var(--light-border-hover);
+  border-radius: var(--radius-xl);
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.courses-empty-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.courses-empty-desc {
+  color: var(--text-muted);
+  margin-bottom: 8px;
 }
 
 .tab-btn {
@@ -2222,7 +2358,18 @@ section {
   box-shadow: 0 4px 12px rgba(49, 91, 255, 0.35);
 }
 
-/* Balanced 9 Course Grid */
+/* 11-Course Responsive Grid */
+@keyframes courseFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .courses-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2241,6 +2388,7 @@ section {
   transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth), border-color 0.3s;
   position: relative;
   overflow: hidden;
+  animation: courseFadeUp 0.42s var(--ease-smooth) both;
 }
 
 .course-card::before {
@@ -2728,8 +2876,20 @@ section {
 }
 
 .faq-answer-pane {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s var(--ease-smooth), visibility 0.35s;
+  visibility: hidden;
+}
+
+.faq-item.open .faq-answer-pane {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.faq-answer-clip {
   overflow: hidden;
-  transition: max-height 0.35s var(--ease-smooth);
+  min-height: 0;
 }
 
 .faq-answer-inner {
@@ -3362,8 +3522,13 @@ section {
 /* Laptop / Desktop medium: 1100px */
 @media (max-width: 1100px) {
   .hero-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 48px;
+  }
+
+  .courses-controls-col {
+    width: 100%;
+    align-items: flex-start;
   }
 
   .hero-visual-wrapper {
@@ -3468,7 +3633,27 @@ section {
 /* Mobile: 580px */
 @media (max-width: 580px) {
   .hero-title {
-    font-size: 2.7rem;
+    font-size: clamp(2.15rem, 9.2vw, 2.7rem);
+  }
+
+  .brand-title {
+    font-size: 1.02rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-tagline {
+    font-size: 0.68rem;
+  }
+
+  .navbar-actions {
+    gap: 8px;
+  }
+
+  .lang-toggle-btn {
+    padding: 6px 10px;
+    font-size: 0.8rem;
   }
 
   .recognition-logos-grid {
@@ -3625,6 +3810,28 @@ section {
 
 /* Mobile small: 440px */
 @media (max-width: 440px) {
+  .wrap {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .navbar-container {
+    gap: 10px;
+  }
+
+  .navbar-brand {
+    gap: 8px;
+  }
+
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+  }
+
+  .brand-title {
+    font-size: 0.96rem;
+  }
+
   .dashboard-header {
     padding: 12px 14px;
   }
@@ -3663,16 +3870,39 @@ section {
 /* Small Mobile: 360px */
 @media (max-width: 360px) {
   .wrap {
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-left: 12px;
+    padding-right: 12px;
   }
 
-  .hero-title {
-    font-size: 2.3rem;
+  .navbar-container {
+    gap: 8px;
+  }
+
+  .navbar-brand {
+    gap: 8px;
+  }
+
+  .brand-logo {
+    width: 36px;
+    height: 36px;
   }
 
   .brand-title {
-    font-size: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .brand-tagline {
+    display: none;
+  }
+
+  .lang-toggle-btn {
+    padding: 5px 8px;
+    font-size: 0.75rem;
+    gap: 4px;
+  }
+
+  .hero-title {
+    font-size: 2.1rem;
   }
 
   .btn {
@@ -3705,9 +3935,11 @@ section {
     scroll-behavior: auto !important;
   }
 
-  .rv {
+  .rv,
+  .course-card {
     opacity: 1 !important;
     transform: none !important;
+    animation: none !important;
   }
 
   .hero-floating-badge {
