@@ -40,8 +40,23 @@ export const COURSE_FULL_NAMES = {
   mcom: 'Master of Commerce (PG Guidance)'
 };
 
+export const COURSE_SEARCH_ALIASES = {
+  dca: 'dca diploma computer application office windows डीसीए डिप्लोमा कंप्यूटर',
+  pgdca: 'pgdca post graduate diploma computer application पीजीडीसीए स्नातकोत्तर कंप्यूटर',
+  cpct: 'cpct typing hindi english proficiency test exam सीपीसीटी टाइपिंग हिंदी अंग्रेजी परीक्षा',
+  photoshop: 'adobe photoshop photo graphic editing banner design एडोबी फोटोशॉप ग्राफिक डिज़ाइन बैनर',
+  excel: 'microsoft ms excel spreadsheet formula vlookup pivot chart data analysis एक्सेल स्प्रेडशीट डेटा',
+  tally: 'tally prime gst accounting voucher inventory invoice balance sheet टैली प्राइम जीएसटी अकाउंटिंग लेखांकन',
+  ba: 'ba bachelor of arts humanities degree graduation बीए स्नातक कला डिग्री',
+  bsc: 'bsc bachelor of science degree graduation बीएससी स्नातक विज्ञान डिग्री',
+  bcom: 'bcom bachelor of commerce accounting degree graduation बीकॉम स्नातक वाणिज्य डिग्री',
+  ma: 'ma master of arts postgraduate pg degree एमए स्नातकोत्तर कला डिग्री',
+  mcom: 'mcom master of commerce postgraduate pg degree एमकॉम स्नातकोत्तर वाणिज्य डिग्री'
+};
+
 export const T = {
   en: {
+    skipToContent: 'Skip to main content',
     nav: ['Home', 'About', 'PMKVY', 'Courses', 'Explorer', 'Why Us', 'FAQs', 'Contact'],
     navIds: ['home', 'about', 'pmkvy', 'courses', 'explorer', 'why', 'faq', 'contact'],
     enq: 'Enquire Now',
@@ -92,10 +107,14 @@ export const T = {
     aT: 'Rooted in Pachore. Focused on Your Future.',
     aP: 'Abhi Computer Center has been dedicated to providing quality computer education and higher academic study guidance to learners in Pachore since 2016. We believe in practical, transparent learning that enables students to gain digital proficiency and take confident steps toward their educational goals.',
     establishedYear: 'Established 2016',
+    verifiedLeadership: 'Verified Institute Leadership',
     currentDirector: 'Current Director',
+    currentPeriod: '2021–Present',
     directorName: 'Sandeep Nagar',
     founderDirector: 'Founding Director (2016–2020)',
+    founderPeriod: '2016–2020',
     founderName: 'Sanjay Nagar',
+    pachoreShort: 'Pachore',
     aboutHighlights: [
       { label: 'Educational Legacy', val: 'Est. 2016' },
       { label: 'Campus Location', val: 'Pachore, MP' },
@@ -151,6 +170,7 @@ export const T = {
     ],
     pmkvy: {
       badge: 'Skill Development & Vocational Training',
+      emblemAria: 'Authorised Training Centre',
       heading: 'Authorised PMKVY Training Centre',
       fullName: 'Pradhan Mantri Kaushal Vikas Yojana (PMKVY)',
       tagline: 'Skill India. Skilled Youth. Stronger India.',
@@ -162,6 +182,10 @@ export const T = {
       skillIndiaHubUrl: 'https://www.skillindiadigital.gov.in/',
       recognitionTitle: 'Skill Development & Institutional Recognition',
       recognitionSub: 'Aligned with national vocational initiatives and industry skill development frameworks.',
+      recognitionBadgeRight: 'National Initiatives',
+      recordsBadgeRight: 'Institute Records',
+      platformDataTitle: 'Skill India Digital Platform Data',
+      platformDataNote: 'National portal statistics (distinct from institute training)',
       recognitions: [
         {
           name: 'PMKVY',
@@ -259,6 +283,15 @@ export const T = {
       computer: 'Computer Skills (6)',
       academic: 'Academic Degrees (5)'
     },
+    courseSearch: {
+      placeholder: 'Search courses (e.g. Excel, Tally, CPCT, BA)...',
+      clearLabel: 'Clear search',
+      ariaLabel: 'Search courses',
+      noResultsTitle: 'No matching courses found',
+      noResultsDesc: 'Try a different keyword or switch back to all courses.',
+      resetBtn: 'Show All Courses',
+      showingLabel: 'Showing'
+    },
     catLabels: {
       computer: 'Computer Application',
       academic: 'Academic Degree'
@@ -281,6 +314,8 @@ export const T = {
     xT: 'Interactive Course Explorer',
     xSub: 'Select a pathway to see how Abhi Computer Center can support your educational journey.',
     xCats: ['Computer Skills', 'CPCT Preparation', 'Academic Courses'],
+    xProgramsSuffix: 'Programs',
+    xTip: 'Click any course above or enquire directly for full syllabus & details:',
     xNote: 'CPCT preparation: contact us to learn about the exam process and our guidance. No exam results are promised.',
     xDirectAction: 'Ask About This Selection',
     wBadge: 'Core Advantages',
@@ -348,6 +383,23 @@ export const T = {
     ],
     fT: 'Enquire for Admission',
     fP: 'Select your interested course and send an enquiry directly to our official WhatsApp. We will provide full batch and admission details.',
+    fBenefits: [
+      {
+        title: 'Direct Admission Assistance',
+        desc: 'Transparent communication with Director Sandeep Nagar.'
+      },
+      {
+        title: 'Zero Hassle Registration',
+        desc: 'Enquire instantly on WhatsApp without storing personal data on the web.'
+      },
+      {
+        title: 'Course Counseling',
+        desc: 'Guidance to choose between DCA, PGDCA, CPCT, or degree options.'
+      }
+    ],
+    quickPhoneLabel: 'Need immediate telephone assistance?',
+    optgroupComputer: 'Computer Courses',
+    optgroupAcademic: 'Academic Degree Programs',
     name: 'Full Name',
     namePlaceholder: 'Enter your full name',
     mob: 'Mobile Number',
@@ -365,6 +417,7 @@ export const T = {
     consent: 'I agree to be contacted by Abhi Computer Center regarding my course enquiry.',
     send: 'Send Enquiry via WhatsApp',
     eName: 'Please enter your full name.',
+    eNameInvalid: 'Please enter a valid name (at least 2 letters, no HTML characters).',
     eMob: 'Please enter a valid 10-digit Indian mobile number.',
     eCourse: 'Please select a course.',
     eConsent: 'Please tick the consent box to proceed.',
@@ -375,11 +428,17 @@ export const T = {
     cT2: 'Get in Touch with Us',
     cSub: 'Visit our center in Pachore or connect via phone, WhatsApp, or email.',
     call: 'Call Directly',
+    callHint: 'Mon – Sun (Daytime Hours)',
     email: 'Send Email',
+    emailHint: 'Online Admission Queries',
     wa: 'WhatsApp Chat',
+    waHint: 'Instant Chat & Enquiries',
     map: 'View on Maps',
+    mapHint: 'Open in Google Maps',
     addr: 'Near Railway Crossing, New Colony, Pachore, Madhya Pradesh 465683',
     fd: 'Providing dedicated computer education and academic degree guidance to students in Pachore since 2016.',
+    hoursFooter: 'Open Throughout the Week (Daytime Hours)',
+    recFooter: 'Skill Development & Institutional Recognition:',
     quickLinks: 'Quick Links',
     courseLinks: 'Our Programs',
     contactInfo: 'Contact Information',
@@ -388,6 +447,7 @@ export const T = {
     closeMenu: 'Close Menu'
   },
   hi: {
+    skipToContent: 'मुख्य सामग्री पर जाएँ',
     nav: ['होम', 'हमारे बारे में', 'पीएमकेवीवाई', 'कोर्स', 'एक्सप्लोरर', 'विशेषताएं', 'सामान्य प्रश्न', 'संपर्क'],
     navIds: ['home', 'about', 'pmkvy', 'courses', 'explorer', 'why', 'faq', 'contact'],
     enq: 'अभी पूछें',
@@ -438,10 +498,14 @@ export const T = {
     aT: 'पचोर में जड़ें। आपके भविष्य पर ध्यान।',
     aP: 'अभि कंप्यूटर सेंटर 2016 से पचोर के विद्यार्थियों को गुणवत्तापूर्ण कंप्यूटर शिक्षा और उच्च शैक्षणिक अध्ययन का मार्गदर्शन प्रदान कर रहा है। हमारा उद्देश्य विद्यार्थियों को व्यावहारिक डिजिटल कौशल में दक्ष बनाना और उच्च शिक्षा में सही दिशा देना है ताकि वे अपने लक्ष्यों की ओर आत्मविश्वास से आगे बढ़ सकें।',
     establishedYear: 'स्थापना वर्ष 2016',
+    verifiedLeadership: 'सत्यापित संस्थान नेतृत्व',
     currentDirector: 'वर्तमान निदेशक',
+    currentPeriod: '2021–वर्तमान',
     directorName: 'संदीप नागर',
     founderDirector: 'संस्थापक निदेशक (2016–2020)',
+    founderPeriod: '2016–2020',
     founderName: 'संजय नागर',
+    pachoreShort: 'पचोर',
     aboutHighlights: [
       { label: 'शैक्षणिक अनुभव', val: '2016 से' },
       { label: 'संस्थान स्थान', val: 'पचोर (म.प्र.)' },
@@ -497,17 +561,22 @@ export const T = {
     ],
     pmkvy: {
       badge: 'कौशल विकास एवं व्यावसायिक प्रशिक्षण',
+      emblemAria: 'अधिकृत प्रशिक्षण केंद्र',
       heading: 'पीएमकेवीवाई अधिकृत प्रशिक्षण केंद्र',
       fullName: 'प्रधानमंत्री कौशल विकास योजना (PMKVY)',
       tagline: 'कौशल भारत, कुशल युवा, सशक्त भारत',
       desc: "अभि कंप्यूटर सेंटर प्रधानमंत्री कौशल विकास योजना (PMKVY) के अंतर्गत एक अधिकृत प्रशिक्षण केंद्र है, जो व्यावसायिक प्रशिक्षण और उद्योग-उन्मुख कौशल विकास कार्यक्रमों के माध्यम से भारत के कौशल विकास मिशन में सक्रिय योगदान दे रहा है।",
       supporting: 'कौशल विकास पहलों के माध्यम से, हमारा उद्देश्य विद्यार्थियों को व्यावहारिक ज्ञान, प्रासंगिक व्यावसायिक कौशल और रोजगार व व्यावसायिक विकास के बेहतर अवसर प्रदान करना है।',
-      exploreBtn: 'Explore PMKVY',
+      exploreBtn: 'PMKVY के बारे में जानें',
       exploreUrl: 'https://www.skillindiadigital.gov.in/pmkvy-landing',
-      skillIndiaHubBtn: 'Skill India Digital Hub',
+      skillIndiaHubBtn: 'स्किल इंडिया डिजिटल हब',
       skillIndiaHubUrl: 'https://www.skillindiadigital.gov.in/',
       recognitionTitle: 'कौशल विकास एवं संस्थागत मान्यताएं',
       recognitionSub: 'राष्ट्रीय व्यावसायिक कौशल पहलों एवं उद्योग-मानक स्किलिंग फ्रेमवर्क से संबद्ध।',
+      recognitionBadgeRight: 'राष्ट्रीय पहल',
+      recordsBadgeRight: 'संस्थान रिकॉर्ड',
+      platformDataTitle: 'स्किल इंडिया डिजिटल पोर्टल आंकड़े',
+      platformDataNote: 'राष्ट्रीय पोर्टल आंकड़े (संस्थान के प्रशिक्षण रिकॉर्ड से अलग)',
       recognitions: [
         {
           name: 'PMKVY',
@@ -531,7 +600,7 @@ export const T = {
           desc: 'भारत में गुणवत्तापूर्ण व्यावसायिक प्रशिक्षण और कौशल इकोसिस्टम को विस्तार देने वाली संस्था।'
         }
       ],
-      aboutHeading: 'About Pradhan Mantri Kaushal Vikas Yojana',
+      aboutHeading: 'प्रधानमंत्री कौशल विकास योजना के बारे में',
       aboutSub: 'भारत सरकार के कौशल विकास एवं उद्यमिता मंत्रालय की प्रमुख कौशल पहल',
       aboutDesc: 'प्रधानमंत्री कौशल विकास योजना भारत सरकार की एक प्रमुख कौशल विकास पहल है, जिसे कौशल विकास एवं उद्यमिता मंत्रालय के अंतर्गत संचालित किया जाता है। इसका उद्देश्य कौशल प्रशिक्षण व प्रमाणीकरण को बढ़ावा देना, उद्योग-प्रासंगिक कौशलों को प्रोत्साहित करना और रोजगार व करियर के अवसरों को बेहतर बनाना है।',
       objectivesTitle: 'योजना के मुख्य उद्देश्य',
@@ -543,30 +612,30 @@ export const T = {
         'व्यावसायिक विकास के अवसर।'
       ],
       disclaimer: 'नोट: प्रशिक्षण कार्यक्रम लागू व्यावसायिक दिशा-निर्देशों के अनुसार संचालित किए जाते हैं। हम किसी भी प्रकार के गारंटीड रोजगार, नौकरी या अप्रमाणित दावों का वादा नहीं करते।',
-      achievementsTitle: 'Training Achievements (प्रशिक्षण उपलब्धियाँ)',
+      achievementsTitle: 'प्रशिक्षण उपलब्धियाँ',
       achievementsSub: 'हमारे संस्थान द्वारा संचालित सत्यापित ऐतिहासिक व्यावसायिक प्रशिक्षण बैच।',
       achievements: [
         {
           id: 'logistics',
           count: '600+',
-          label: 'Students Trained (प्रशिक्षित विद्यार्थी)',
-          program: 'PMKVY – Logistics',
+          label: 'प्रशिक्षित विद्यार्थी',
+          program: 'PMKVY – लॉजिस्टिक्स (Logistics)',
           period: '2018–2020',
-          sector: 'Logistics',
+          sector: 'लॉजिस्टिक्स',
           desc: 'परिवहन, लॉजिस्टिक्स संचालन, वेयरहाउसिंग और सप्लाई चेन संबंधी कौशलों पर केंद्रित व्यावसायिक प्रशिक्षण प्रदान किया गया।'
         },
         {
           id: 'solar',
           count: '400+',
-          label: 'Students Trained (प्रशिक्षित विद्यार्थी)',
-          program: 'Solar PV Installer (Suryamitra)',
+          label: 'प्रशिक्षित विद्यार्थी',
+          program: 'सोलर पीवी इंस्टॉलर (सूर्यमित्र)',
           period: '2025',
-          sector: 'Green Jobs',
-          council: 'Skill Council for Green Jobs (SCGJ)',
+          sector: 'ग्रीन जॉब्स',
+          council: 'स्किल काउंसिल फॉर ग्रीन जॉब्स (SCGJ)',
           desc: 'सोलर फोटोवोल्टाइक सिस्टम की स्थापना, कॉन्फ़िगरेशन, निरीक्षण, परीक्षण, कमीशनिंग और सुरक्षा मानकों पर व्यावहारिक प्रशिक्षण दिया गया।'
         }
       ],
-      coursesTitle: 'Featured Skill Development Courses',
+      coursesTitle: 'प्रमुख कौशल विकास पाठ्यक्रम',
       coursesSub: 'राष्ट्रीय कौशल विकास मानकों के अनुरूप उद्योग-उन्मुख व्यावसायिक पाठ्यक्रम।',
       platformBadge: 'स्किल इंडिया डिजिटल प्लेटफॉर्म जानकारी',
       platformNote: 'आधिकारिक स्किल इंडिया डिजिटल प्लेटफॉर्म आंकड़े (राष्ट्रीय पोर्टल का डेटा, संस्थान के प्रशिक्षण से अलग)',
@@ -605,6 +674,15 @@ export const T = {
       computer: 'कंप्यूटर कौशल (6)',
       academic: 'शैक्षणिक डिग्री (5)'
     },
+    courseSearch: {
+      placeholder: 'कोर्स खोजें (जैसे Excel, टैली, CPCT, BA)...',
+      clearLabel: 'खोज साफ़ करें',
+      ariaLabel: 'कोर्स खोजें',
+      noResultsTitle: 'कोई मिलता-जुलता कोर्स नहीं मिला',
+      noResultsDesc: 'कृपया कोई अन्य शब्द लिखें या सभी कोर्स देखें।',
+      resetBtn: 'सभी कोर्स दिखाएँ',
+      showingLabel: 'दिख रहे हैं:'
+    },
     catLabels: {
       computer: 'कंप्यूटर एप्लीकेशन',
       academic: 'शैक्षणिक डिग्री'
@@ -627,6 +705,8 @@ export const T = {
     xT: 'इंटरैक्टिव कोर्स एक्सप्लोरर',
     xSub: 'अपनी रुचि का क्षेत्र चुनें और जानें कि अभि कंप्यूटर सेंटर आपके भविष्य में कैसे मददगार हो सकता है।',
     xCats: ['कंप्यूटर कौशल', 'CPCT तैयारी', 'शैक्षणिक कोर्स'],
+    xProgramsSuffix: 'पाठ्यक्रम',
+    xTip: 'विवरण एवं सिलेबस जानने के लिए ऊपर किसी कोर्स पर क्लिक करें या सीधे पूछताछ करें:',
     xNote: 'CPCT तैयारी: परीक्षा प्रक्रिया और हमारे मार्गदर्शन को समझने के लिए संपर्क करें। किसी परीक्षा परिणाम का वादा नहीं किया जाता।',
     xDirectAction: 'इस चयन के बारे में पूछें',
     wBadge: 'मुख्य विशेषताएं',
@@ -694,6 +774,23 @@ export const T = {
     ],
     fT: 'प्रवेश एवं कोर्स संबंधी पूछताछ',
     fP: 'अपना इच्छित कोर्स चुनें और सीधे हमारे आधिकारिक WhatsApp पर संदेश भेजें। हम आपको पूरी जानकारी उपलब्ध कराएंगे।',
+    fBenefits: [
+      {
+        title: 'सीधी प्रवेश सहायता',
+        desc: 'निदेशक संदीप नागर से स्पष्ट एवं पारदर्शी संवाद।'
+      },
+      {
+        title: 'सरल व सुरक्षित पूछताछ',
+        desc: 'वेबसाइट पर कोई व्यक्तिगत डेटा सहेजे बिना सीधे WhatsApp पर पूछताछ करें।'
+      },
+      {
+        title: 'कोर्स परामर्श',
+        desc: 'DCA, PGDCA, CPCT, Excel, Tally या डिग्री विकल्पों के चुनाव में सही मार्गदर्शन।'
+      }
+    ],
+    quickPhoneLabel: 'तुरंत फ़ोन सहायता के लिए कॉल करें:',
+    optgroupComputer: 'कंप्यूटर पाठ्यक्रम',
+    optgroupAcademic: 'शैक्षणिक डिग्री पाठ्यक्रम',
     name: 'पूरा नाम',
     namePlaceholder: 'अपना पूरा नाम लिखें',
     mob: 'मोबाइल नंबर',
@@ -711,6 +808,7 @@ export const T = {
     consent: 'मैं अपनी पूछताछ के सिलसिले में अभि कंप्यूटर सेंटर द्वारा संपर्क किए जाने से सहमत हूँ।',
     send: 'WhatsApp पर पूछताछ भेजें',
     eName: 'कृपया अपना पूरा नाम लिखें।',
+    eNameInvalid: 'कृपया मान्य नाम लिखें (कम से कम 2 अक्षर, बिना विशेष HTML चिह्नों के)।',
     eMob: 'कृपया 10 अंकों का मान्य भारतीय मोबाइल नंबर लिखें।',
     eCourse: 'कृपया कोई कोर्स चुनें।',
     eConsent: 'आगे बढ़ने के लिए सहमति बॉक्स पर टिक करें।',
@@ -721,11 +819,17 @@ export const T = {
     cT2: 'हमसे संपर्क करें',
     cSub: 'पचोर स्थित हमारे सेंटर पर आएँ या फ़ोन, WhatsApp अथवा ईमेल से जुड़ें।',
     call: 'कॉल करें',
+    callHint: 'सोम – रवि (दिन के समय)',
     email: 'ईमेल भेजें',
+    emailHint: 'ऑनलाइन प्रवेश पूछताछ',
     wa: 'WhatsApp चैट',
+    waHint: 'तुरंत चैट एवं पूछताछ',
     map: 'गूगल मैप्स पर देखें',
+    mapHint: 'गूगल मैप्स में खोलें',
     addr: 'रेलवे क्रॉसिंग के पास, न्यू कॉलोनी, पचोर, मध्य प्रदेश 465683',
     fd: '2016 से पचोर में विद्यार्थियों को समर्पित कंप्यूटर शिक्षा एवं डिग्री मार्गदर्शन।',
+    hoursFooter: 'सप्ताह भर दिन के समय खुला',
+    recFooter: 'कौशल विकास एवं संस्थागत मान्यता:',
     quickLinks: 'त्वरित लिंक',
     courseLinks: 'हमारे पाठ्यक्रम',
     contactInfo: 'संपर्क विवरण',
